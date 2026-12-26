@@ -1,57 +1,50 @@
-# EduRisk Analytics Backend API
+## Lab 10 Update: Database Integration
 
-This is the Lab 08 FastAPI backend for EduRisk Analytics.
+In Lab 10, this backend was extended with SQLite database integration using SQLAlchemy.
 
-## Description
-
-This backend provides basic API endpoints for student records and dashboard summaries.
-
-## Tools
-
-- Python
-- FastAPI
-- Uvicorn
-- Swagger UI
-
-## How to Run
-
-```bash
-uvicorn main:app --reload
-```
-
-## Local API URL
+## Database
 
 ```text
-http://127.0.0.1:8000
+SQLite database file:
+edurisk.db
 ```
+
+## New Database Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/db/students` | Read all students from database |
+| GET | `/db/students/{student_id}` | Read one student from database |
+| POST | `/db/students` | Add a new student to database |
+
+## New Student Request Body
+
+```json
+{
+  "student_id": "S006",
+  "student_name": "Srey Neang",
+  "course": "Web App",
+  "score": 78,
+  "attendance": 82,
+  "study_hours": 9,
+  "risk_level": "Low Risk"
+}
+```
+
+## Validation Rules
+
+| Field | Type | Rule |
+|---|---|---|
+| `student_id` | string | required, unique |
+| `student_name` | string | required, not empty |
+| `course` | string | required, not empty |
+| `score` | integer | 0 to 100 |
+| `attendance` | integer | 0 to 100 |
+| `study_hours` | integer | 0 or greater |
+| `risk_level` | string | required |
 
 ## Swagger Documentation
 
 ```text
 http://127.0.0.1:8000/docs
 ```
-
-## Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | API home information |
-| GET | `/students` | Get all students |
-| GET | `/summary` | Get dashboard summary |
-| GET | `/students/{student_id}` | Get one student by ID |
-| GET | `/courses/{course_name}` | Get students by course |
-| GET | `/filter-students` | Filter students using query parameters |
-
-## Example Query URLs
-
-```text
-/filter-students?course=Python
-/filter-students?risk_level=High%20Risk
-/filter-students?course=Web%20App&risk_level=High%20Risk
-```
-
-## Course Note
-
-This lab focuses on GET endpoints, routing, JSON responses, path parameters, query parameters, and Swagger UI.
-
-Pydantic schemas, POST requests, database integration, authentication, testing, and ML model serving will be covered in later labs.
